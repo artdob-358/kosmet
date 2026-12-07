@@ -1,0 +1,48 @@
+---
+import BookingButton from '../components/BookingButton.astro';
+import { clinic } from '../data/site';
+import { links, original, rutube, schedule } from '../data/navigation';
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a href="/" class="wordmark" aria-label="Клиника КОСМЕТ, главная">КОСМЕТ<span aria-hidden="true">✳</span></a>
+        <p>Центр красоты и здоровья</p>
+        <p>Аппаратная, эстетическая и инъекционная косметология, лазерная медицина, гинекология и диагностика.</p>
+        <a href={clinic.documentsUrl}>{clinic.license}</a>
+      </div>
+      <nav aria-label="Клиника">
+        <h3>Клиника</h3>
+        {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+        <a href="/#reviews">Отзывы</a>
+        <a href={original + '/vakansii-kliniki-kosmet'}>Вакансии</a>
+      </nav>
+      <nav aria-label="Пациентам">
+        <h3>Пациентам</h3>
+        <BookingButton variant="text-link" />
+        <a href={original + '/uslugi/sdat-analizy-v-krasnodare'}>Анализы</a>
+        <a href={clinic.documentsUrl}>Документы клиники</a>
+        <a href={original + '/wp-content/uploads/2020/03/poryadok-predostavleniya-med-pomoshi.pdf'}>Условия предоставления медицинской помощи</a>
+        <a href={original + '/perechen-kontroliruyuschih-organizatsiy'}>Контролирующие организации</a>
+        <a href={original + '/privacy'}>Политика конфиденциальности</a>
+        <a href={original + '/dokumenty-kliniki-kosmet/soglasie-na-obrabotku-personalnyh-dannyh'}>Согласие на обработку персональных данных</a>
+        <a href="https://play.google.com/store/apps/details?id=ru.droid.u_my_beauty_and_health">Приложение в Google Play</a>
+      </nav>
+      <div>
+        <h3>Контакты</h3>
+        <a href={clinic.phoneHref}>{clinic.phone}</a>
+        <a href={'mailto:' + clinic.email}>{clinic.email}</a>
+        <a href="/#contacts">{clinic.address.city}, {clinic.address.street}</a>
+        <p>{schedule}</p>
+        <div class="networks"><a href="https://vk.com/klinika_kosmet">ВКонтакте</a><a href={rutube}>Rutube</a></div>
+      </div>
+    </div>
+    <div class="credits">
+      <p>© {new Date().getFullYear()} {clinic.legalName}. Официальный сайт.</p>
+      <p>Имеются противопоказания. Необходима консультация специалиста.</p>
+      <p>Разработка и продвижение — <a href="https://artdob.ru/">ArtDob</a></p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,97 @@
+---
+import { original } from '../data/navigation';
+import BookingButton from './BookingButton.astro';
+
+const doctors = [
+  { name: 'Хестанов Сергей Николаевич', role: 'Лазерный хирург, уролог, андролог', slug: 'hestanov-sergey-nikolaevich' },
+  { name: 'Разинькова Лилия Владимировна', role: 'Дерматолог, лазерный хирург, онколог, онколог-дерматолог', slug: 'razinkova-liliya-vladimirovna' },
+  { name: 'Петросян Маринэ Артуровна', role: 'Гинеколог, гинеколог-эндокринолог, маммолог', slug: 'petrosyan-marine-arturovna' },
+  { name: 'Ковган Виктория Александровна', role: 'Эндокринолог, дерматолог, миколог, трихолог', slug: 'kovgan-viktoriya-aleksandrovna' },
+  { name: 'Подберезкина Ольга Сергеевна', role: 'Эндокринолог, врач УЗИ', slug: 'podberezkina-olga-sergeevna' },
+  { name: 'Прокопенко Дарья Александровна', role: 'Гинеколог, детский гинеколог', slug: 'prokopenko-darya-aleksandrovna' },
+];
+const profiles = original + '/vrachi-kliniki-kosmet';
+---
+<section class="container section doctors" id="doctors" aria-labelledby="doctors-title">
+  <div class="section-heading">
+    <h2 id="doctors-title">Врачи клиники</h2>
+    <div class="controls">
+      <button aria-label="Предыдущая карточка" aria-controls="team" disabled>←</button>
+      <button aria-label="Следующая карточка" aria-controls="team">→</button>
+    </div>
+  </div>
+  <ul id="team" aria-label="Врачи и вакансии клиники">
+    {doctors.map(({name, role, slug}) => {
+      const photo = '/img/doctors/' + slug.split('-')[0];
+      return (
+        <li>
+          <a href={profiles + '/' + slug}>
+            <div class="portrait">
+              <img src={photo + '.webp'} srcset={photo + '-small.webp 210w, ' + photo + '.webp 280w'} sizes="280px" width="280" height="267" alt="" loading="lazy" />
+            </div>
+            <h3>{name}</h3>
+            <p>{role}</p>
+          </a>
+        </li>
+      );
+    })}
+    <li>
+      <a href={original + '/vakansii-kliniki-kosmet'}>
+        <div class="portrait vacancy">
+          <svg viewBox="0 0 160 176" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M53 51V39C53 6 107 6 107 39V51C107 69 94 83 80 83S53 69 53 51Z" />
+            <path d="M53 47Q76 45 86 30Q93 43 107 45M65 78V92L80 107L95 92V78" />
+            <path d="M65 92L35 103Q15 110 15 134V156H145V134Q145 110 125 103L95 92M80 107V156" />
+            <path d="M54 97Q44 100 44 118M35 135V127A9 9 0 0 1 53 127V135M106 97Q116 101 116 119" />
+            <circle cx="116" cy="127" r="8" />
+          </svg>
+        </div>
+        <h3>Свободная вакансия</h3>
+        <p>Смотреть вакансии клиники <span aria-hidden="true">↗</span></p>
+      </a>
+    </li>
+  </ul>
+  <div class="actions">
+    <BookingButton />
+    <a class="text-link" href={profiles}>Все врачи <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<style>
+  .doctors { padding-top: 0; }
+  .controls { display: flex; gap: 10px; }
+  button { width: 48px; height: 48px; border: 1px solid var(--brass); color: var(--brass); background: transparent; font-size: 1.4rem; cursor: pointer; }
+  button:hover:enabled { background: var(--forest); color: var(--paper); }
+  button:disabled { opacity: .4; cursor: default; }
+  ul { --gap: 22px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * var(--gap)) / 4); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent; list-style: none; margin: 0 0 24px; padding: 0 0 20px; }
+  li { scroll-snap-align: start; min-width: 0; }
+  li a { display: block; text-decoration: none; outline-offset: -3px; border-radius: var(--radius-panel); }
+  .portrait { overflow: hidden; border-radius: var(--radius-panel); aspect-ratio: 4 / 5; background: var(--line); }
+  .vacancy { display: grid; place-items: center; background: var(--forest); color: var(--champagne); }
+  .vacancy svg { width: 54%; }
+  img { display: block; width: 142%; height: 100%; margin-left: -42%; object-fit: cover; object-position: right top; filter: grayscale(1) sepia(.27) contrast(.96); }
+  h3 { margin-top: 18px; font: 400 clamp(1.45rem, 2vw, 2rem)/1.12 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+  li a:hover h3 { color: var(--brass); }
+  p { margin-top: 10px; color: var(--muted); font-size: .93rem; }
+  @media(max-width: 1050px) { ul { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); } }
+  @media(max-width: 780px) { ul { grid-auto-columns: calc((100% - var(--gap)) / 2); } }
+  @media(max-width: 540px) { ul { --gap: 16px; grid-auto-columns: 82%; } }
+  @media(prefers-reduced-motion: no-preference) { ul { scroll-behavior: smooth; } }
+</style>
+
+<script>
+  const team = document.querySelector<HTMLElement>('#team')!;
+  const [previous, next] = document.querySelectorAll<HTMLButtonElement>('#doctors button');
+  function updateControls() {
+    previous.disabled = team.scrollLeft <= 1;
+    next.disabled = team.scrollLeft + team.clientWidth >= team.scrollWidth - 1;
+  }
+  function move(direction: number) {
+    const [first, second] = team.querySelectorAll('li');
+    team.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+  }
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  team.addEventListener('scroll', updateControls);
+  new ResizeObserver(updateControls).observe(team);
+</script>

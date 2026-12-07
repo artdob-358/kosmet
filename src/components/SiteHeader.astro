@@ -1,0 +1,87 @@
+---
+import BookingButton from '../components/BookingButton.astro';
+import { clinic } from '../data/site';
+import { directory, links, original, rutube, schedule } from '../data/navigation';
+---
+
+<header class="header">
+  <div class="container utility">
+    <a href="/#contacts">{clinic.address.city}, {clinic.address.street}</a>
+    <span>{schedule}</span>
+    <div class="networks">
+      <a href="https://vk.com/clinica.kosmet">VK</a>
+      <a href={rutube}>Rutube</a>
+    </div>
+    <button type="button" id="reading" aria-pressed="false">Версия для слабовидящих</button>
+    <a class="header-phone" href={clinic.phoneHref}>{clinic.phone}</a>
+  </div>
+  <div class="container header-inner">
+    <a href="/" class="wordmark" aria-label="Центр красоты и здоровья КОСМЕТ, главная">КОСМЕТ<span aria-hidden="true">✳</span></a>
+    <nav class="desktop-nav" aria-label="Главное меню">
+      {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+    </nav>
+    <button type="button" class="search-button" aria-haspopup="dialog">Поиск</button>
+    <BookingButton variant="booking" />
+    <details class="mobile-nav">
+      <summary>Меню</summary>
+      <nav aria-label="Мобильное меню">
+        {links.map(({ label, href }) => <a href={href}>{label}</a>)}
+        <a href={clinic.phoneHref}>{clinic.phone}</a>
+        <BookingButton variant="text-link" />
+        <a href="/#contacts">{clinic.address.city}, {clinic.address.street}</a>
+        <span>{schedule}</span>
+        <a href="https://vk.com/clinica.kosmet">ВКонтакте</a>
+        <a href={rutube}>Rutube</a>
+      </nav>
+    </details>
+  </div>
+  <dialog id="directory" aria-labelledby="directory-title">
+    <form method="dialog">
+      <h2 id="directory-title">Поиск по разделам</h2>
+      <button type="submit">Закрыть</button>
+    </form>
+    <input type="search" aria-label="Поиск услуг и разделов" placeholder="Например, УЗИ" autofocus />
+    <p hidden role="status">По вашему запросу ничего не найдено.</p>
+    <nav aria-label="Все разделы">
+      {directory.map(({ label, path }) => <a href={path === '/' ? '/' : original + path}>{label}</a>)}
+    </nav>
+  </dialog>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#directory')!;
+  const search = dialog.querySelector('input')!;
+  const entries = [...dialog.querySelectorAll('nav a')];
+  const reading = document.querySelector<HTMLButtonElement>('#reading')!;
+
+  menu.addEventListener('click', event => {
+    if (event.target instanceof HTMLAnchorElement) menu.open = false;
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+  document.querySelector('.search-button')!.addEventListener('click', () => {
+    menu.open = false;
+    dialog.showModal();
+    search.focus();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+    }
+  });
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLowerCase();
+    for (const link of entries) link.hidden = !(link.textContent ?? "").toLowerCase().includes(query);
+    dialog.querySelector('p')!.hidden = entries.some(link => !link.hidden);
+  });
+  reading.addEventListener('click', () => {
+    const enabled = document.documentElement.classList.toggle('reading');
+    reading.setAttribute('aria-pressed', String(enabled));
+  });
+</script>

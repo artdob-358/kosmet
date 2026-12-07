@@ -1,0 +1,5 @@
+---
+import { booking } from '../data/navigation';
+const { variant = 'button' } = Astro.props;
+---
+<a class={variant} href={booking} target="_blank" rel="noopener noreferrer" aria-label="Записаться в Medflex (откроется в новой вкладке)">Записаться <span aria-hidden="true">↗</span></a>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+.env.*
+!.env.example
+
+# Конспекты чужих книг для навыка статей — только локально
+.claude/skills/blog-article/knowledge/

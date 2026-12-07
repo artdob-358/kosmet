@@ -1,0 +1,140 @@
+---
+import BookingButton from '../components/BookingButton.astro';
+import Doctors from '../components/Doctors.astro';
+import Reviews from '../components/Reviews.astro';
+import Base from '../layouts/Base.astro';
+import { clinic } from '../data/site';
+
+import { original, services } from '../data/navigation';
+const route = 'https://yandex.ru/maps/?text=' + encodeURIComponent('Краснодар, улица Достоевского, 84/1');
+---
+
+<Base noindex>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="dot"></span> Клиника КОСМЕТ · Краснодар</p>
+        <h1 id="hero-title">Косметология <em>и здоровье кожи</em></h1>
+        <p class="hero-lead">Консультации косметолога и дерматолога, аппаратные и инъекционные процедуры, профессиональный уход за кожей.</p>
+        <div class="actions">
+          <BookingButton />
+          <a class="text-link" href="#services">Выбрать услугу <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="notice">Имеются противопоказания. Необходима консультация специалиста.</p>
+      </div>
+      <div class="hero-visual">
+        <img src="/img/kosmet-hero.webp" srcset="/img/kosmet-hero-small.webp 640w, /img/kosmet-hero.webp 1280w" sizes="(max-width: 760px) 100vw, 69vw" width="1280" height="853" fetchpriority="high" alt="" />
+        <a class="location-caption" href="#contacts">
+          <span>{clinic.address.street}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="services" aria-labelledby="services-title">
+    <div class="section-heading" data-reveal>
+      <h2 id="services-title">Услуги клиники</h2>
+      <a class="text-link" href={original + '/uslugi'}>Все услуги <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="service-grid" data-reveal>
+      {services.map(({ name, image, path }) => (
+        <li>
+          <a class="service-card" href={original + path}>
+            <div class="service-photo">
+              <img src={`/img/services/${image}.webp`}
+                srcset={`/img/services/${image}-small.webp 320w, /img/services/${image}.webp 640w`}
+                sizes="(max-width: 600px) 44vw, (max-width: 1000px) 29vw, 22vw"
+                loading="lazy" width="640" height="640" alt="" />
+            </div>
+            <h3>{name}</h3>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="service-note">Имеются противопоказания. Необходима консультация специалиста.</p>
+  </section>
+
+  <Doctors />
+
+  <section class="about" id="clinic" aria-labelledby="clinic-title">
+    <div class="container about-inner" data-reveal>
+      <div>
+        <h2 id="clinic-title">О нас</h2>
+        <p>КОСМЕТ — медицинский центр в Краснодаре. Врачи клиники консультируют по вопросам здоровья кожи и волос, проводят уходовые, аппаратные и инъекционные процедуры.</p>
+        <p>В центре также принимают гинеколог, эндокринолог и уролог. Здесь можно пройти УЗИ, сделать ЭКГ и сдать анализы.</p>
+        <div class="actions">
+          <a class="text-link" href="#doctors">Врачи клиники <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={clinic.documentsUrl}>Документы <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div>
+        <a class="clinic-video" href="https://rutube.ru/video/26bf503ae1e9737a9bf172861b0253e6/" aria-label="Смотреть видео о клинике КОСМЕТ">
+          <img src="/img/clinic-1000.webp" srcset="/img/clinic-500.webp 500w, /img/clinic-1000.webp 1000w"
+            sizes="(max-width: 760px) 90vw, 48vw" width="1000" height="512" alt="" loading="lazy" />
+          <span aria-hidden="true">▶</span>
+        </a>
+        <a class="text-link" href="https://rutube.ru/video/26bf503ae1e9737a9bf172861b0253e6/" target="_blank" rel="noopener noreferrer">Открыть на Rutube <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <Reviews />
+
+  <section class="container section contacts" data-reveal id="contacts" aria-labelledby="contacts-title">
+    <div>
+      <h2 id="contacts-title">Запись на приём</h2>
+      <p>Выберите время приёма онлайн или позвоните администратору.</p>
+      <div class="actions">
+        <BookingButton />
+        <a class="text-link" href={clinic.phoneHref}>{clinic.phone}</a>
+      </div>
+    </div>
+    <div class="contact-details">
+      <div>
+        <h3>Адрес</h3>
+        <p>{clinic.address.city}, {clinic.address.street}</p>
+        <a class="text-link" href={route}>Построить маршрут <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <h3>Часы работы</h3>
+        <p>Пн–пт 8:30–18:00<br />Сб 8:30–14:00<br />Вс — выходной</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+
+<script>
+  const video = document.querySelector<HTMLAnchorElement>('.clinic-video')!;
+  video.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.className = 'clinic-video';
+    player.title = 'Видео о клинике КОСМЕТ';
+    player.allow = 'autoplay; fullscreen; picture-in-picture';
+    player.src = video.href.replace('/video/', '/play/embed/') + '?autoplay=1';
+    video.replaceWith(player);
+    player.focus({ preventScroll: true });
+  });
+
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  if (motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!motion.matches) continue;
+        entry.target.animate(
+          [{ transform: 'translateY(18px)' }, { transform: 'translateY(0)' }],
+          { duration: 680, easing: 'cubic-bezier(.2,.65,.25,1)' },
+        );
+      }
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('[data-reveal]').forEach((section) => observer.observe(section));
+  }
+</script>

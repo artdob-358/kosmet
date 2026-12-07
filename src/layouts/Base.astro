@@ -1,0 +1,91 @@
+---
+// Общий шаблон страницы: SEO-теги, превью для соцсетей, микроразметка клиники, Яндекс Метрика.
+import '../styles/design.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { clinic, seo } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  image?: string; // своя картинка превью 1200×630
+  noindex?: boolean;
+}
+
+const { title = seo.title, description = seo.description, type = 'website', image, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image ?? clinic.ogImage, Astro.site);
+const site = Astro.site!.toString();
+
+// Микроразметка клиники: MedicalClinic с адресом клиники и часами работы
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  '@id': `${site}#org`,
+  name: clinic.name,
+  legalName: clinic.legalName,
+  url: site,
+  telephone: clinic.phone,
+  email: clinic.email,
+  image: ogImage.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: clinic.address.street,
+    addressLocality: clinic.address.city,
+    addressRegion: clinic.address.region,
+    addressCountry: 'RU',
+  },
+  openingHours: clinic.hours,
+  ...(clinic.sameAs.length ? { sameAs: clinic.sameAs } : {}),
+};
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="icon" href="/img/kosmet-icon.png" type="image/png" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={clinic.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <slot name="head" />
+    {clinic.metrikaId && (
+      <!-- Яндекс Метрика: tag.js грузится после первого действия посетителя, чтобы не тормозить первый экран -->
+      <script is:inline define:vars={{ id: clinic.metrikaId }}>
+        (function (m, e, t, r, i) {
+          m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+          m[i].l = 1 * new Date();
+          function load() {
+            var k = e.createElement(t), a = e.getElementsByTagName(t)[0];
+            k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+          }
+          var evs = ['scroll', 'touchstart', 'pointerdown', 'mousemove', 'keydown'];
+          function go() { evs.forEach(function (n) { m.removeEventListener(n, go, true); }); load(); }
+          evs.forEach(function (n) { m.addEventListener(n, go, { capture: true, passive: true, once: true }); });
+        })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + id, 'ym');
+        ym(id, 'init', { ssr: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+      </script>
+    )}
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
