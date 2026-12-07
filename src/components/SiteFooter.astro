@@ -1,4 +1,5 @@
 ---
+import ClinicLogo from './ClinicLogo.astro';
 import BookingButton from '../components/BookingButton.astro';
 import { clinic } from '../data/site';
 import { links, original, rutube, schedule } from '../data/navigation';
@@ -8,7 +9,7 @@ import { links, original, rutube, schedule } from '../data/navigation';
   <div class="container">
     <div class="footer-inner">
       <div>
-        <a href="/" class="wordmark" aria-label="Клиника КОСМЕТ, главная">КОСМЕТ<span aria-hidden="true">✳</span></a>
+        <ClinicLogo />
         <p>Центр красоты и здоровья</p>
         <p>Аппаратная, эстетическая и инъекционная косметология, лазерная медицина, гинекология и диагностика.</p>
         <a href={clinic.documentsUrl}>{clinic.license}</a>

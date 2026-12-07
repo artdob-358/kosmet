@@ -5,16 +5,29 @@ import { original } from '../data/navigation';
 const reviews = [
   {
     author: 'Аня К.',
+    platform: 'ПроДокторов',
+    logo: 'prodoctorov',
     intro: 'Замечательная клиника! Я осталась очень довольна!',
     rest: 'Персонал приветливый и доброжелательный, большой круг специалистов, что позволяет пройти обследования непосредственно в одном месте, при этом, сдача анализов также предусмотрена. Я очень довольна своим походом в эту клинику. Буду рекомендовать своим знакомым!',
   },
   {
     author: 'Екатерина М.',
+    platform: 'DocDoc',
+    logo: 'docdoc',
     intro: 'Щербакова Мария Владимировна отлично проводит приемы.',
     rest: 'Она очень внимательная и доброжелательная по отношению к своим пациентам. Были у нее не один раз. Устраивают назначения и рекомендации. Считаю, что она квалифицированный специалист. Я доктором очень довольна.',
   },
   {
+    author: 'Жанна А.',
+    platform: '2ГИС',
+    logo: '2gis',
+    intro: 'Была на консультации у косметолога, трихолога.',
+    rest: 'Сделали компьютерную диагностику. Курс плазмотерапии дал очень хороший результат. Я очень довольна! Бабкевич Ирина Александровна грамотный врач с золотыми руками.',
+  },
+  {
     author: 'Ирина И.',
+    platform: 'Zoon',
+    logo: 'zoon',
     intro: 'Удаляла родинку на лице, доктор Хестанов Сергей Николаевич',
     rest: 'очень внимательно отнёсся ко мне, все нюансы описал, расписал, рассказал. Работу выполнил качественно, всё очень понравилось. Отслеживал состояние места удаления до следующего приёма и давал рекомендации. В общем, всё понравилось, добрый и приятный врач!',
   },
@@ -26,9 +39,11 @@ const reviews = [
     <a class="text-link" href={original + '/otzyvy'} target="_blank" rel="noopener noreferrer">Оставить отзыв <span aria-hidden="true">↗</span></a>
   </div>
   <div class="quotes" data-reveal>
-    {reviews.map(({ author, intro, rest }, index) => (
+    {reviews.map(({ author, platform, logo, intro, rest }, index) => (
       <figure>
-        <span aria-hidden="true">“</span>
+        <img class="review-logo" src={`/img/reviews/${logo}-125.webp`}
+          srcset={`/img/reviews/${logo}-125.webp 1x, /img/reviews/${logo}-250.webp 2x`}
+          alt={platform} width="125" height="25" loading="lazy" />
         <blockquote>
           <span class="preview">{intro}</span>
           <div class="continuation" id={`review-${index}`}><div>{rest}</div></div>
@@ -58,7 +73,7 @@ const reviews = [
 
 <style>
   .reviews { padding-bottom: 0; }
-  .quotes { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .quotes { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   figure {
     display: flex;
     flex-direction: column;
@@ -68,7 +83,7 @@ const reviews = [
     border-radius: var(--radius-panel);
     background: var(--surface);
   }
-  figure > span { height: .6em; font: 5rem/.95 var(--display); color: var(--brass); }
+  .review-logo { display: block; align-self: center; width: 125px; height: 25px; margin-bottom: 18px; }
   blockquote { margin: 0 0 20px; font: 400 clamp(1rem, 1.3vw, 1.25rem)/1.45 var(--display); }
   .preview { display: block; min-height: 3lh; }
   blockquote:has(.continuation:not([inert])) .preview { min-height: 0; }

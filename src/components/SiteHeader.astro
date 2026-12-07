@@ -1,4 +1,5 @@
 ---
+import ClinicLogo from './ClinicLogo.astro';
 import BookingButton from '../components/BookingButton.astro';
 import { clinic } from '../data/site';
 import { directory, links, original, rutube, schedule } from '../data/navigation';
@@ -16,7 +17,7 @@ import { directory, links, original, rutube, schedule } from '../data/navigation
     <a class="header-phone" href={clinic.phoneHref}>{clinic.phone}</a>
   </div>
   <div class="container header-inner">
-    <a href="/" class="wordmark" aria-label="Центр красоты и здоровья КОСМЕТ, главная">КОСМЕТ<span aria-hidden="true">✳</span></a>
+    <ClinicLogo />
     <nav class="desktop-nav" aria-label="Главное меню">
       {links.map(({ label, href }) => <a href={href}>{label}</a>)}
     </nav>
