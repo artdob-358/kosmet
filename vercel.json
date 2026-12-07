@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "SITE_URL=${SITE_URL:-https://kosmet.vercel.app} npm run build && rm -f dist/api/lead.php"
+}
